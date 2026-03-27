@@ -31,6 +31,7 @@ def first_decsion():
         return introduction()
     
 #used in first decision
+#Grace
 def jungle_adventure():
     print("\nYou push through thick vines as crickets are chirping")
     print("A branch then falls on your head")
@@ -40,6 +41,7 @@ def jungle_adventure():
     print("B: keep hiking along the rocky narrow trail")
 
 #used in first decision
+#Jacob
 def swamp_adventure():
     print("\nYou sludge through the muck, misquitos are buzzing around your head.")
     print("You spot the watering hole you saw on the map orginally")

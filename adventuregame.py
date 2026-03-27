@@ -5,10 +5,11 @@ def introduction():
     print("You will start with health 100")
     print("Lose or gain health with the actions you make, lose all points and it's game over!")
 
-
+# test
 player = {"name": "", "health": 100}
 def set_player_name():
     player["name"] = input("\nEnter your character's name: ")
+
 
 def show_stats():
     print(f'\nName entered: {player['name']}')

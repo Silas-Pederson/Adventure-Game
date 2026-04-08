@@ -40,6 +40,48 @@ def jungle_adventure():
     print("You spot a small abandon manmade structure to the right\n")
     print("A: approach the structure to make a habitat")
     print("B: keep hiking along the rocky narrow trail")
+    print("The structure is small and humid may not be the best place to sleep but it may be better than the beach")
+    print("Do you want to risk it and sleep in the structure press A or keep hiking and find a better place to sleep press B")
+    print("Choose A or B")
+    print("A:you chose to stay in the stucture")
+    print("B:you chose to keep hiking")
+    choice = input("Choose A or B: ")
+    if choice.upper() == "A":
+        print("You decided to stay in the structure.")
+    elif choice.upper() == "B":
+        print("You decided to keep hiking.")
+    else:
+        print("Invalid choice. Please choose A or B.")
+        return jungle_adventure()
+    #if choice=="a":
+    print("the safe choice is not always the best you the roof caved in and your stuck")
+    print("Game Over")
+    #if choice==b
+    #second decision
+    print("A: Cross the shallow river")
+    print("B: Climb the slippery hill")
+    choice = input("Choose A or B: ").upper()
+    #if choice==A
+    if choice=="A":
+        print("You cross the river but you get bit by a snake and lose 20 health")
+        player["health"] -= 20
+        show_stats()
+    if choice=="B":        
+        print("You climb the hill and find a cave to sleep in for the night +5 health")
+    #final decision 
+    print("Do you want to A stay in the cave for the remainder of the game or B keep hiking to find the boat and escape the island")
+    if choice=="A":
+        print("You decide to sleep in the cave but you get bit by a spider and lose 10 health")
+        player["health"] -= 10
+        show_stats()
+    print("You are now stranded you failed to escape the island and you lose")
+    if choice=="B":
+        print("You decide to keep hiking but you get bit by a snake and lose 20 health")
+        player["health"] -= 20
+        show_stats()
+        print("You found the boat you escape the island and win the game!")
+
+
 
 #used in first decision
 #Jacob

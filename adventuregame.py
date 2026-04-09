@@ -1,3 +1,4 @@
+import random
 print("Welcome to adventure game!")
 def introduction():
     print("\nYour boat gets tipped over and you have to swim to an island")
@@ -41,6 +42,26 @@ def events(p1):
         ("Cockroaches enter your backpack and eat your food",-15,None),
         ("You find coconuts",+10,"You now have water."),
         ("You find trashbags washed up on the shore",+10,"Make a Hut!")]
+def battle(target):
+    enemy_num_A= random.randint(7,18)
+    enemy_num_B= random.randint(22,29)
+    print('FIGHTING MECHANIC:\n' \
+    'To defeat the enemy, you must guess a number that falls inside a hidden range.' \
+    'The range is always somewhere between 1 and 100.' \
+    '\nIf your guess lands inside the range, you win the fight. If not… the enemy will attack you.')
+    attack = input('Guess your number: ')
+    if attack < enemy_num_B:
+        if attack > enemy_num_A:
+            print(f'You defeated the {target}! ')
+    else:
+        print('Attack failed!')
+        print(f'The {target} attacks you!')
+        print(p1["health"])
+        print('Take 10 damage!')
+        p1["health"] =- 10
+        show_stats()
+        return battle
+        
 
 
 def first_decsion():
@@ -96,6 +117,16 @@ def jungle_adventure():
             print("You cross the river but you get bit by a snake and lose 20 health")
             p1["health"] -= 20
             show_stats()
+            print('After the encounter with the snake, you see a boar approaching you.')
+            print('You have two options')
+            print('A: Fight the boar(risk) and possibly get food out of it.')
+            print('B: Run Away from the boar.')
+            chosen=choices()
+            if chosen == 'A':
+                battle('boar')
+
+
+
 
         if choice=="B":        
             print("You climb the hill and find a cave to sleep in for the night +5 health")

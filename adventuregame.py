@@ -52,15 +52,19 @@ def battle(target):
     attack = input('Guess your number: ')
     if attack < enemy_num_B:
         if attack > enemy_num_A:
-            print(f'You defeated the {target}! ')
+            print(f'You defeated the {target}!')
+            return 'Win'
+
     else:
         print('Attack failed!')
         print(f'The {target} attacks you!')
         print(p1["health"])
         print('Take 10 damage!')
-        p1["health"] =- 10
+        p1["health"] -= 10
         show_stats()
-        return battle
+        if p1["health"] <= 0:
+            game_over()
+        return battle()
         
 
 
@@ -124,6 +128,9 @@ def jungle_adventure():
             chosen=choices()
             if chosen == 'A':
                 battle('boar')
+                print('You salvage food to eat from the boar +10 health!')
+                p1["health"]+=10
+                show_stats
 
 
 
@@ -142,12 +149,13 @@ def jungle_adventure():
                 print("You decide to sleep in the cave but you get bit by a spider and lose 10 health")
                 p1["health"] -= 10
                 show_stats()
-            print("You are now stranded you failed to escape the island and you lose")
+                print("You are now stranded you failed to escape the island and you lose")
             if choice=="B":
                 print("You decide to keep hiking but you get bit by a snake and lose 20 health")
                 p1["health"] -= 20
                 show_stats()
                 print("You found the boat you escape the island and win the game!")
+                quit()
 
 
 
@@ -158,7 +166,110 @@ def swamp_adventure():
     print("You spot the watering hole you saw on the map orginally")
     print("We dont know if the water is still in the hole or if its drinkable\n")
     print("A:continue through the swamp in hopes of something better")
-    print("B walk to the watering hole for the night and get some water")
+    print("B: walk to the watering hole for the night and get some water")
+#for swamp_adventure
+def swamp_continued():
+     print("\nYou continue walking through swamp in hopes of finding something better.")
+     print("You hike your way all the way through the swamp and don't find anything better.")
+     print("You enter into a jungle in hopes of finding clean water")
+     print("You stumble upon a dark cave and you hear moving water coming from inside the cave.")
+     print("A: You enter the cave to get water and shelter")
+     print("B: You do not go in the cave and keep searching in hopes of finding something better")
+#for swamp_adventure
+def waterhole_continued():
+     print("\nYou walk to the watering hole.")
+     print("As you get closer and closer, the water starts to look cleaner and you see herbivore animals at the waterhole")
+     print("The animals see you and run off into the tall swamp grass.")
+     print("You reach the waterhole and it looks appear to be clean.")
+     print("You drink some water from the hole and it is clean and refreshing.")
+     print("Night is coming. You decide to stay by the waterhole for the night.")
+     print("A: You go out into the jungle at dusk to get firefood and create a fire")
+     print("B: You decided to stay by the waterhole for the night with no fire.")
+#for swamp_continued
+def cave_adventure():
+     print("\nYou enter the dark cave in hopes of finding clean water.")
+     print("You keep walking farther and farther into the cave, it keeps on getting darker and darker the farther you go.")
+     print("You reach the moving water inside the cave.")
+     print("You drink some of the water and it is cold and refreshing")
+     print("You are exhausted from all the traveling you did today, you sit down near the moving water")
+     print("You slowing dose off and eventually fall asleep.")
+     print("You suddenly wake up to sound of something else walking in the cave. You do not know how long feel asleep for. Maybe 4-6 hours.")
+     print("You hear the creature get closer and closer, the footsteps are getting louder and louder")
+     print("And then all of a sudden they stop.")
+     print("You know it is watching you.")
+     print("You can't see anything.")
+     print("You grab a rock to defend yourself.")
+     print("All of a sudden the creature lunges at you.")
+     print("It is a jaguar")
+     print("You try defending yourself with the rock but it is no use.")
+     print("The jaguar gets you")
+     print("You die.")
+#for swamp_continued
+def continued_walking():
+     print("\nYou pass by the cave and continue on your journey to find shelter and clean water.")
+     print("You make your make your way through the jungle. It is starting to get dark out.")
+     print("The farther and farther you go into the jungle, the more dense it gets.")
+     print("You decided to climb up a tall tree and stay there for the night. You are exhausted")
+     print("You are about to dose off.")
+     print("Then suddenly you see something in the distance.")
+     print("It looks almost like a fire.")
+     print("It is a fire!")
+     print("A: You get out of the tree right now and go towards the fire in the dark.")
+     print("B: You wait until morning when it is safer to go in the direction of the fire")
+#for waterhole_continued
+def waterhole_fire():
+     print("\nYou go out into the jungle and collect firewood.")
+     print("You feel like you are being watched.")
+     print("You collect as much firewood as possible and hurry back to the waterhole before anything bad happens.")
+     print("You make your fire.")
+     print("The fire scares off any predators that are watching you.")
+     print("You fall asleep.")
+     print("Suddenly you wake up to a very bright light being shined at you.")
+     print("Its a helicopter!!")
+     print("They were able to spot you because of the fire you made!")
+     print("The helicopter lowers itself and lands in the swamp.")
+     print("Its a rescue team.")
+     print("You get in the helicopter and survive safely!")
+#for waterhole_continued
+def waterhole_no_fire():
+     print("\nYou decide to not get firefood and to just sleep by the waterhole.")
+     print("You fall asleep.")
+     print("You wake up to the grass around you moving")
+     print("You get up and look around")
+     print("The moonlight shows soemthing in the grass moving towards you.")
+     print("It gets closer and closer.")
+     print("It stands up and lets out a roar.")
+     print("It is a giant Sloth Bear.")
+     print("You instantivly runaway, but it is no use.")
+     print("The sloth bear runs after you and eventually catches up to you.")
+     print("It attacks you.")
+     print("You die.")
+#for continued_walking
+def go_towards_fire():
+     print("\nYou decide it is best to go towards the fire now.")
+     print("You climb down from the tree and start heading towards the fire.")
+     print("The jungle is getting very dense and it is getting harder and harder to see the fire.")
+     print("You keep on moving towards the fire.")
+     print("Out of no where you feel a sharp sting on your right calf.")
+     print("You fall down.")
+     print("A viper has bit you.")
+     print("In a rush you start running towards the fire.")
+     print("You start feeling the vemon slowing down your body.")
+     print("You no longer are able to move or feel your right leg.")
+     print("Soon you can no longer move and pass out")
+     print("You never wake up.")
+#for contined_walking
+def wait_until_morning():
+     print("\nYou decide to wait until morning when it is safer to go towards the location of the fire.")
+     print("Once the sun rises, you make your way down the tree and head towards the direction of the fire.")
+     print("The jungle is very dense but you know you are close.")
+     print("You look up in the sky and are able to see the smoke from the fire from the night before.")
+     print("You contine making your way closer and closer.")
+     print("As you get closer you start to hear voices.")
+     print("You feel relieved and start running towards the voices.")
+     print("You make your final push out of the brush.")
+     print("It is a group of people making a documentary about the jungle.")
+     print("You are saved!!")
 
 
 

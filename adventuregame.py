@@ -1,4 +1,7 @@
+#CIS 121 Final Project
+#By Silas Pederson, Jacob Ryba, and Grace Metzger
 import random
+import csv
 print("Welcome to adventure game!")
 def introduction():
     print("\nYour boat gets tipped over and you have to swim to an island")
@@ -16,6 +19,7 @@ def show_stats():
 
 #game mechanics
 def choices():
+
     output=''
     print('\nChoose option A or B')
     print('To show your stats press C:')
@@ -32,16 +36,23 @@ def choices():
     else:
         print('Not an option, try again.')
         return choices()
+    
+#this mechanic was created with the help of AI.
+#it essentially just writes the final stats of the player into a csv
+#file at the end of the game.
+#plugs into game over mechanic
+def write_final_stats():
+    with open('final_stats.csv','a', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow([p1['name'],p1["health"], 'Game over'])
+
 def game_over():
     print('GAME OVER')
+    #adds final stats into a supportive txt file, almost like a recipt for the player after
+    #the game is over..
+    write_final_stats()
     quit()
-def events(p1):
-    events=[
-        ("Branch hits you",-10,"Bonk"),
-        ("You find flint",+20,None),
-        ("Cockroaches enter your backpack and eat your food",-15,None),
-        ("You find coconuts",+10,"You now have water."),
-        ("You find trashbags washed up on the shore",+10,"Make a Hut!")]
+
 def battle(target):
     enemy_num_A= random.randint(7,18)
     enemy_num_B= random.randint(22,29)
@@ -67,7 +78,7 @@ def battle(target):
         return battle()
         
 
-
+#beginning of game, all functions below will fall underneath this function here.
 def first_decsion():
     print("you are on the beach collecting your throughts")
     print("To your right there is a deeply wooded jungle")
@@ -130,7 +141,7 @@ def jungle_adventure():
                 battle('boar')
                 print('You salvage food to eat from the boar +10 health!')
                 p1["health"]+=10
-                show_stats
+                show_stats()
 
 
 
@@ -155,7 +166,7 @@ def jungle_adventure():
                 p1["health"] -= 20
                 show_stats()
                 print("You found the boat you escape the island and win the game!")
-                quit()
+                game_over()
 
 
 
@@ -167,6 +178,14 @@ def swamp_adventure():
     print("We dont know if the water is still in the hole or if its drinkable\n")
     print("A:continue through the swamp in hopes of something better")
     print("B: walk to the watering hole for the night and get some water")
+
+    choice = choices()
+    if choice == 'A':
+        swamp_continued()
+    elif choice == 'B':
+        waterhole_continued()
+
+
 #for swamp_adventure
 def swamp_continued():
      print("\nYou continue walking through swamp in hopes of finding something better.")
@@ -175,6 +194,13 @@ def swamp_continued():
      print("You stumble upon a dark cave and you hear moving water coming from inside the cave.")
      print("A: You enter the cave to get water and shelter")
      print("B: You do not go in the cave and keep searching in hopes of finding something better")
+     
+     choice=choices()
+     if choice == 'A':
+        cave_adventure()
+     elif choice == 'B':
+        continued_walking()
+
 #for swamp_adventure
 def waterhole_continued():
      print("\nYou walk to the watering hole.")
@@ -185,6 +211,12 @@ def waterhole_continued():
      print("Night is coming. You decide to stay by the waterhole for the night.")
      print("A: You go out into the jungle at dusk to get firefood and create a fire")
      print("B: You decided to stay by the waterhole for the night with no fire.")
+
+     choice = choices()
+     if choice == 'A':
+        waterhole_fire()
+     elif choice == 'B':
+        waterhole_no_fire()
 #for swamp_continued
 def cave_adventure():
      print("\nYou enter the dark cave in hopes of finding clean water.")
@@ -198,12 +230,11 @@ def cave_adventure():
      print("And then all of a sudden they stop.")
      print("You know it is watching you.")
      print("You can't see anything.")
-     print("You grab a rock to defend yourself.")
      print("All of a sudden the creature lunges at you.")
-     print("It is a jaguar")
-     print("You try defending yourself with the rock but it is no use.")
-     print("The jaguar gets you")
-     print("You die.")
+     print("It is a jaguar!")
+     battle('Jaguar')
+     print('After defeating the Jaguar you found a route to a boat and escaped the island!')
+     game_over()
 #for swamp_continued
 def continued_walking():
      print("\nYou pass by the cave and continue on your journey to find shelter and clean water.")
@@ -216,6 +247,11 @@ def continued_walking():
      print("It is a fire!")
      print("A: You get out of the tree right now and go towards the fire in the dark.")
      print("B: You wait until morning when it is safer to go in the direction of the fire")
+     choice = choices()
+     if choice == 'A':
+        go_towards_fire()
+     elif choice == 'B':
+        wait_until_morning()
 #for waterhole_continued
 def waterhole_fire():
      print("\nYou go out into the jungle and collect firewood.")
@@ -230,6 +266,7 @@ def waterhole_fire():
      print("The helicopter lowers itself and lands in the swamp.")
      print("Its a rescue team.")
      print("You get in the helicopter and survive safely!")
+     game_over()
 #for waterhole_continued
 def waterhole_no_fire():
      print("\nYou decide to not get firefood and to just sleep by the waterhole.")
@@ -240,10 +277,10 @@ def waterhole_no_fire():
      print("It gets closer and closer.")
      print("It stands up and lets out a roar.")
      print("It is a giant Sloth Bear.")
-     print("You instantivly runaway, but it is no use.")
-     print("The sloth bear runs after you and eventually catches up to you.")
-     print("It attacks you.")
+     battle("Sloth Bear")
+     print('After the fight, you decide to eat the remains\n without any food, you are unable to cook the meat, this makes you very sick.')
      print("You die.")
+     game_over()
 #for continued_walking
 def go_towards_fire():
      print("\nYou decide it is best to go towards the fire now.")
@@ -252,12 +289,14 @@ def go_towards_fire():
      print("You keep on moving towards the fire.")
      print("Out of no where you feel a sharp sting on your right calf.")
      print("You fall down.")
-     print("A viper has bit you.")
-     print("In a rush you start running towards the fire.")
-     print("You start feeling the vemon slowing down your body.")
+     print("A viper has bit you, Take 10 damage.")
+     p1['health']-=10
+     battle('Viper')
+     print("After the fight, You start feeling the vemon slowing down your body.")
      print("You no longer are able to move or feel your right leg.")
      print("Soon you can no longer move and pass out")
      print("You never wake up.")
+     game_over()
 #for contined_walking
 def wait_until_morning():
      print("\nYou decide to wait until morning when it is safer to go towards the location of the fire.")
@@ -270,13 +309,15 @@ def wait_until_morning():
      print("You make your final push out of the brush.")
      print("It is a group of people making a documentary about the jungle.")
      print("You are saved!!")
+     game_over()
 
 
 
 
     
-
+#starts the game and follows this order
 set_player_name()
 introduction()
 show_stats()
+#the entire game falls within the function below...
 first_decsion()

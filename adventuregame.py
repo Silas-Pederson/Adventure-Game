@@ -20,17 +20,17 @@ def show_stats():
 #game mechanics
 def choices():
 
-    output=''
+    output = ''
     print('\nChoose option A or B')
     print('To show your stats press C:')
-    chosen=input('Enter input:')
-    if chosen.lower()=='a':
+    chosen = input('Enter input:')
+    if chosen.lower() == 'a':
         output='A'
         return output
-    elif chosen.lower()=='b':
-        output='B'
+    elif chosen.lower() == 'b':
+        output = 'B'
         return output
-    elif chosen.lower()=='c':
+    elif chosen.lower() == 'c':
         show_stats()
         return choices()
     else:
@@ -46,6 +46,7 @@ def write_final_stats():
         writer = csv.writer(file)
         writer.writerow([p1['name'],p1["health"], 'Game over'])
 
+#game over mechanic, closes game and uses write final stats function
 def game_over():
     print('GAME OVER')
     #adds final stats into a supportive txt file, almost like a recipt for the player after
@@ -53,6 +54,7 @@ def game_over():
     write_final_stats()
     quit()
 
+#battle mechanic, used in multiple choices throughout the game
 def battle(target):
     enemy_num_A= random.randint(7,18)
     enemy_num_B= random.randint(22,29)
@@ -96,7 +98,6 @@ def first_decsion():
         return first_decsion()
     
 #used in first decision
-#Grace
 def jungle_adventure():
     print("\nYou push through thick vines as crickets are chirping")
     print("A branch then falls on your head")
@@ -110,7 +111,7 @@ def jungle_adventure():
     print("B:you chose to keep hiking")
 
     choice = choices()
-    if choice== "A":
+    if choice == "A":
         print("You decided to stay in the structure.")
             #if choice=="a":
         print("the safe choice is not always the best you the roof caved in and your stuck")
@@ -128,7 +129,7 @@ def jungle_adventure():
         choice=choices()
 
         #if choice==A
-        if choice=="A":
+        if choice == "A":
             print("You cross the river but you get bit by a snake and lose 20 health")
             p1["health"] -= 20
             show_stats()
@@ -136,7 +137,7 @@ def jungle_adventure():
             print('You have two options')
             print('A: Fight the boar(risk) and possibly get food out of it.')
             print('B: Run Away from the boar.')
-            chosen=choices()
+            chosen = choices()
             if chosen == 'A':
                 battle('boar')
                 print('You salvage food to eat from the boar +10 health!')
@@ -146,7 +147,7 @@ def jungle_adventure():
 
 
 
-        if choice=="B":        
+        if choice == "B":        
             print("You climb the hill and find a cave to sleep in for the night +5 health")
             if p1["health"]==100:
                 print('At maximum health')
@@ -156,12 +157,12 @@ def jungle_adventure():
         
             #final decision 
             print("Do you want to A stay in the cave for the remainder of the game or B keep hiking to find the boat and escape the island")
-            if choice=="A":
+            if choice == "A":
                 print("You decide to sleep in the cave but you get bit by a spider and lose 10 health")
                 p1["health"] -= 10
                 show_stats()
                 print("You are now stranded you failed to escape the island and you lose")
-            if choice=="B":
+            if choice == "B":
                 print("You decide to keep hiking but you get bit by a snake and lose 20 health")
                 p1["health"] -= 20
                 show_stats()
@@ -171,7 +172,6 @@ def jungle_adventure():
 
 
 #used in first decision
-#Jacob
 def swamp_adventure():
     print("\nYou sludge through the muck, misquitos are buzzing around your head.")
     print("You spot the watering hole you saw on the map orginally")
@@ -235,6 +235,8 @@ def cave_adventure():
      battle('Jaguar')
      print('After defeating the Jaguar you found a route to a boat and escaped the island!')
      game_over()
+
+
 #for swamp_continued
 def continued_walking():
      print("\nYou pass by the cave and continue on your journey to find shelter and clean water.")
@@ -252,6 +254,8 @@ def continued_walking():
         go_towards_fire()
      elif choice == 'B':
         wait_until_morning()
+
+
 #for waterhole_continued
 def waterhole_fire():
      print("\nYou go out into the jungle and collect firewood.")
@@ -267,6 +271,8 @@ def waterhole_fire():
      print("Its a rescue team.")
      print("You get in the helicopter and survive safely!")
      game_over()
+
+
 #for waterhole_continued
 def waterhole_no_fire():
      print("\nYou decide to not get firefood and to just sleep by the waterhole.")
@@ -281,6 +287,9 @@ def waterhole_no_fire():
      print('After the fight, you decide to eat the remains\n without any food, you are unable to cook the meat, this makes you very sick.')
      print("You die.")
      game_over()
+
+
+
 #for continued_walking
 def go_towards_fire():
      print("\nYou decide it is best to go towards the fire now.")
@@ -297,6 +306,9 @@ def go_towards_fire():
      print("Soon you can no longer move and pass out")
      print("You never wake up.")
      game_over()
+
+
+
 #for contined_walking
 def wait_until_morning():
      print("\nYou decide to wait until morning when it is safer to go towards the location of the fire.")

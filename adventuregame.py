@@ -3,6 +3,7 @@
 import random
 import csv
 print("Welcome to adventure game!")
+#intro
 def introduction():
     print("\nYour boat gets tipped over and you have to swim to an island")
     print("You have arrived at the island withonly have the clothes on your back and the stuff in your backpack thats salvageable")
@@ -58,7 +59,7 @@ def game_over():
 def battle(target):
     enemy_num_A= random.randint(7,18)
     enemy_num_B= random.randint(22,29)
-    print('FIGHTING MECHANIC:\n' \
+    print('\nFIGHTING MECHANIC:\n' \
     'To defeat the enemy, you must guess a number that falls inside a hidden range.' \
     'The range is always somewhere between 1 and 100.' \
     '\nIf your guess lands inside the range, you win the fight. If not… the enemy will attack you.')

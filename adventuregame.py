@@ -1,6 +1,7 @@
 #CIS 121 Final Project
 #By Silas Pederson, Jacob Ryba, and Grace Metzger
 import random
+#for write_final_stats
 import csv
 print("Welcome to adventure game!")
 #intro

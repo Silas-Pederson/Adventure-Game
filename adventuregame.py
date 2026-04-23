@@ -143,8 +143,6 @@ def jungle_adventure():
     print("A branch then falls on your head")
     print("Luckily the branch was small so you keep trucking on")
     print("You spot a small abandon manmade structure to the right\n")
-    print("A: approach the structure to make a habitat")
-    print("B: keep hiking along the rocky narrow trail")
     print("The structure is small and humid may not be the best place to sleep but it may be better than the beach")
     print("Do you want to risk it and sleep in the structure press A or keep hiking and find a better place to sleep press B")
     print("A:you chose to stay in the stucture")
@@ -184,6 +182,9 @@ def jungle_adventure():
                 p1.add_item("Boar Meat")
                 p1.change_health(10)
                 show_stats()
+                print('After the battle and eating, you see a helicopter in the distance.')
+                print("You're saved! You can finally escape the island!")
+                game_over()
 
 
 

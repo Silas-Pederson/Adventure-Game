@@ -191,10 +191,13 @@ def jungle_adventure():
 
         elif choice == "B":        
             print("You climb the hill and find a cave to sleep in for the night +5 health")
-            if p1.health==100:
+            if p1.health >= 100:
                 print('At maximum health')
             elif p1.health < 100:
                 p1.change_health(5)
+            print("You see a helicopter in the distance.")
+            print("You're saved! You can finally leave this island!")
+            game_over()
             
         
             #final decision 
@@ -346,12 +349,17 @@ def go_towards_fire():
      print("You fall down.")
      print("A viper has bit you, Take 10 damage.")
      p1.change_health(-10)
-     battle('Viper')
-     print("After the fight, You start feeling the vemon slowing down your body.")
-     print("You no longer are able to move or feel your right leg.")
-     print("Soon you can no longer move and pass out")
-     print("You never wake up.")
-     game_over()
+     result = battle('Viper')
+     if result != 'Win':
+        print("After the fight, You start feeling the vemon slowing down your body.")
+        print("You no longer are able to move or feel your right leg.")
+        print("Soon you can no longer move and pass out")
+        print("You never wake up.")
+        game_over()
+     else:
+        print("You managed to fight off the viper and reach the fire.")
+        print("It belongs to a group of researchers who help you escape the island!")
+        game_over()
 
 
 

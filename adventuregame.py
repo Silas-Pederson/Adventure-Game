@@ -27,7 +27,7 @@ class Player:
         if len(self.inventory) == 0:
             print("Empty")
         else:
-            for item in self.inventory():
+            for item in self.inventory:
                 print(f"- {item}")
         print()
     

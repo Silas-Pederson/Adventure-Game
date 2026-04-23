@@ -11,41 +11,82 @@ def introduction():
     print("Lose or gain health with the actions you make, lose all points and it's game over!")
 
 # To do with player
-p1 = {"name": "", "health": 100}
+class Player:
+    def __init__(self):
+        self.name=""
+        self.health=100
+        self.inventory=[]
+    
+    def set_name(self):
+        self.name=input("Enter your character's name: ")
+    
+    def show_stats(self):
+        print(f"\nName: {self.name}")
+        print(f"Health: {self.health}")
+        print(f"Items in inventory:")
+        if len(self.inventory) == 0:
+            print("Empty")
+        else:
+            for item in self.inventory():
+                print(f"- {item}")
+        print()
+    
+    def add_item(self, item):
+        self.inventory.append(item)
+        print(f"You obtained: {item}")
+
+    def change_health(self,amount):
+        self.health += amount
+
+p1=Player()
 def set_player_name():
-    p1["name"] = input("Enter your character's name: ")
+    p1.set_name()
 def show_stats():
-    print(f'\nName: {p1['name']}')
-    print(f"Health: {p1['health']}\n")
+    p1.show_stats()
 
 #game mechanics
 def choices():
 
-    output = ''
-    print('\nChoose option A or B')
-    print('To show your stats press C:')
-    chosen = input('Enter input:')
-    if chosen.lower() == 'a':
-        output='A'
-        return output
-    elif chosen.lower() == 'b':
-        output = 'B'
-        return output
-    elif chosen.lower() == 'c':
-        show_stats()
-        return choices()
-    else:
-        print('Not an option, try again.')
-        return choices()
+    while True:
+        print('\nChoose option A or B')
+        print('To show your stats press C:')
+        chosen = input('Enter input:')
+        if chosen.lower() == 'a':
+            return 'A'
+
+        elif chosen.lower() == 'b':
+            return 'B'
+
+        elif chosen.lower() == 'c':
+            show_stats()
+
+        else:   
+            print('Not an option, try again.')
     
 #this mechanic was created with the help of AI.
 #it essentially just writes the final stats of the player into a csv
 #file at the end of the game.
 #plugs into game over mechanic
 def write_final_stats():
-    with open('final_stats.csv','a', newline='') as file:
+    file_exists = False
+
+    try:
+        with open('final_stats.csv', 'r'):
+            file_exists = True
+    except:
+        file_exists = False
+
+    with open('final_stats.csv', 'a', newline='') as file:
         writer = csv.writer(file)
-        writer.writerow([p1['name'],p1["health"], 'Game over'])
+
+        # Write header if file is new
+        if not file_exists:
+            writer.writerow(["Name", "Health", "Inventory"])
+
+        # Convert inventory list to string
+        inventory_str = ", ".join(p1.inventory) if p1.inventory else "Empty"
+
+        writer.writerow([p1.name, p1.health, inventory_str])
 
 #game over mechanic, closes game and uses write final stats function
 def game_over():
@@ -63,26 +104,24 @@ def battle(target):
     'To defeat the enemy, you must guess a number that falls inside a hidden range.' \
     'The range is always somewhere between 1 and 100.' \
     '\nIf your guess lands inside the range, you win the fight. If not… the enemy will attack you.')
-    attack = input('Guess your number: ')
-    if attack < enemy_num_B:
-        if attack > enemy_num_A:
-            print(f'You defeated the {target}!')
-            return 'Win'
-
+    attack = int(input('Guess your number: '))
+    if enemy_num_A < attack < enemy_num_B:
+        print(f'You defeated the {target}!')
+        return 'Win'
     else:
         print('Attack failed!')
         print(f'The {target} attacks you!')
-        print(p1["health"])
+        print(p1.health)
         print('Take 10 damage!')
-        p1["health"] -= 10
+        p1.change_health(-10)
         show_stats()
-        if p1["health"] <= 0:
+        if p1.health <= 0:
             game_over()
-        return battle()
+        return battle(target)
         
 
 #beginning of game, all functions below will fall underneath this function here.
-def first_decsion():
+def first_decision():
     print("you are on the beach collecting your throughts")
     print("To your right there is a deeply wooded jungle")
     print("To your left theres a swamp according to your map theres a watering hole on the other side of the swamp")
@@ -96,7 +135,7 @@ def first_decsion():
         return swamp_adventure()
     else:
         print("Try again pick 1 or 2")
-        return first_decsion()
+        return first_decision()
     
 #used in first decision
 def jungle_adventure():
@@ -132,7 +171,7 @@ def jungle_adventure():
         #if choice==A
         if choice == "A":
             print("You cross the river but you get bit by a snake and lose 20 health")
-            p1["health"] -= 20
+            p1.change_health(-20)
             show_stats()
             print('After the encounter with the snake, you see a boar approaching you.')
             print('You have two options')
@@ -142,30 +181,33 @@ def jungle_adventure():
             if chosen == 'A':
                 battle('boar')
                 print('You salvage food to eat from the boar +10 health!')
-                p1["health"]+=10
+                p1.add_item("Boar Meat")
+                p1.change_health(10)
                 show_stats()
 
 
 
 
-        if choice == "B":        
+        elif choice == "B":        
             print("You climb the hill and find a cave to sleep in for the night +5 health")
-            if p1["health"]==100:
+            if p1.health==100:
                 print('At maximum health')
-            elif p1["health"] < 100:
-                p1["health"]+=5
+            elif p1.health < 100:
+                p1.change_health(5)
             
         
             #final decision 
             print("Do you want to A stay in the cave for the remainder of the game or B keep hiking to find the boat and escape the island")
+            choice = choices()
             if choice == "A":
                 print("You decide to sleep in the cave but you get bit by a spider and lose 10 health")
-                p1["health"] -= 10
+                p1.change_health(-10)
                 show_stats()
                 print("You are now stranded you failed to escape the island and you lose")
+                game_over()
             if choice == "B":
                 print("You decide to keep hiking but you get bit by a snake and lose 20 health")
-                p1["health"] -= 20
+                p1.change_health(-20)
                 show_stats()
                 print("You found the boat you escape the island and win the game!")
                 game_over()
@@ -224,6 +266,7 @@ def cave_adventure():
      print("You keep walking farther and farther into the cave, it keeps on getting darker and darker the farther you go.")
      print("You reach the moving water inside the cave.")
      print("You drink some of the water and it is cold and refreshing")
+     p1.add_item("Cave Water")
      print("You are exhausted from all the traveling you did today, you sit down near the moving water")
      print("You slowing dose off and eventually fall asleep.")
      print("You suddenly wake up to sound of something else walking in the cave. You do not know how long feel asleep for. Maybe 4-6 hours.")
@@ -260,6 +303,7 @@ def continued_walking():
 #for waterhole_continued
 def waterhole_fire():
      print("\nYou go out into the jungle and collect firewood.")
+     p1.add_item("Firewood")
      print("You feel like you are being watched.")
      print("You collect as much firewood as possible and hurry back to the waterhole before anything bad happens.")
      print("You make your fire.")
@@ -300,7 +344,7 @@ def go_towards_fire():
      print("Out of no where you feel a sharp sting on your right calf.")
      print("You fall down.")
      print("A viper has bit you, Take 10 damage.")
-     p1['health']-=10
+     p1.change_health(-10)
      battle('Viper')
      print("After the fight, You start feeling the vemon slowing down your body.")
      print("You no longer are able to move or feel your right leg.")
@@ -333,4 +377,4 @@ set_player_name()
 introduction()
 show_stats()
 #the entire game falls within the function below...
-first_decsion()
+first_decision()

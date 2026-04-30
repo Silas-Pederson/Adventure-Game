@@ -11,7 +11,7 @@ def introduction():
     print("You will start with health 100")
     print("Lose or gain health with the actions you make, lose all points and it's game over!")
 
-# To do with player
+#Player Management
 class Player:
     def __init__(self):
         self.name=""
@@ -80,7 +80,8 @@ def write_final_stats():
     with open('final_stats.csv', 'a', newline='') as file:
         writer = csv.writer(file)
 
-        # Write header if file is new
+        # Delimiter 
+        # Write Header if File is New:
         if not file_exists:
             writer.writerow(["Name", "Health", "Inventory"])
 
